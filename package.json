@@ -1,0 +1,22 @@
+{
+  "name": "vouchercodestest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aditisaraswat10/VoucherCodesTest.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/aditisaraswat10/VoucherCodesTest/issues"
+  },
+  "homepage": "https://github.com/aditisaraswat10/VoucherCodesTest#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^24.7.0"
+  }
+}
