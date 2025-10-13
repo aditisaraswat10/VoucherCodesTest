@@ -1,4 +1,7 @@
 export function getDateFromToday(daysFromToday: number): string {
+  if (daysFromToday > 6){
+    daysFromToday = 6;
+  }
   const today = new Date();
   const result = new Date(today);
   result.setDate(today.getDate() + daysFromToday);

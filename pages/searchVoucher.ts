@@ -1,15 +1,11 @@
 import { Locator, Page } from "@playwright/test";
 
-
-
-
-
 export default class SearchVoucherPage {
 
     private page: Page;
     readonly searchbar: Locator;
     readonly searchcombobox: Locator;
-    readonly locationbox: Locator; //added recently
+    readonly locationbox: Locator;
     readonly dayselection: Locator;
     readonly peopleselection: Locator;
     readonly findvoucher: Locator;
@@ -19,16 +15,16 @@ export default class SearchVoucherPage {
         this.searchbar = page.locator('#appSearchPlaceholderInput');
         this.searchcombobox = page.locator("//input[@role='combobox']");
 
-        this.locationbox = page.getByLabel('Location');  //added recently 
+        this.locationbox = page.getByLabel('Location');
         this.dayselection = page.getByLabel('Day');
         this.peopleselection = page.getByLabel('People');
         this.findvoucher = page.getByRole('button', { name: 'Find restaurants vouchers' }).first();
     }
 
-    public async searchforrestaurants({location, date, numberOfPeople}:{location:string, date:string, numberOfPeople:string}) {
+    public async searchforrestaurants({ location, date, numberOfPeople }: { location: string, date: string, numberOfPeople: string }) {
         await this.searchbar.waitFor({ state: 'visible' });
         await this.searchbar.click();
-        await this.searchcombobox.waitFor({state:'visible'});
+        await this.searchcombobox.waitFor({ state: 'visible' });
         await this.searchcombobox.fill('Restaurants');
         await this.searchcombobox.press('Enter');
         await this.locationbox.waitFor({ state: 'visible' });
@@ -40,12 +36,5 @@ export default class SearchVoucherPage {
         await this.peopleselection.selectOption(numberOfPeople);
         await this.findvoucher.click();
     }
-
-
-
-
-
-
-
 
 }
